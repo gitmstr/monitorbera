@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Ciudadano: La Verdad sobre Puerto Nizuc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Palette: 'Civic Power' - Navy Blue (Authority), Paper White (Clarity), Alert Red (Urgency) -->
+    
+    <style>
+        body { font-family: 'Lato', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        h1, h2, h3, h4, .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* News Ticker Animation */
+        .ticker-wrap { overflow: hidden; background-color: #dc2626; padding-left: 100%; }
+        .ticker { white-space: nowrap; animation: ticker 35s linear infinite; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+        /* Card Interactions */
+        .doc-card { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden; }
+        .doc-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .doc-reveal { background: rgba(30, 41, 59, 0.95); color: white; position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; padding: 1.5rem; text-align: center; }
+        .doc-card:hover .doc-reveal { opacity: 1; }
+
+        /* Modal Transitions */
+        #reportModal { transition: opacity 0.3s ease; }
+        body.modal-open { overflow: hidden; } 
+        
+        /* Highlight Effect */
+        .highlight-text { background: linear-gradient(120deg, #fecaca 0%, #fecaca 100%); background-repeat: no-repeat; background-size: 100% 40%; background-position: 0 88%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-200 selection:text-red-900">
+
+    <!-- Top Bar: Civic Alert -->
+    <div class="bg-red-700 text-white text-xs font-bold py-2 overflow-hidden relative z-50 shadow-md">
+        <div class="ticker-wrap">
+            <div class="ticker">
+                ALERTA VECINAL: ABIERTA CONSULTA PÚBLICA "PUERTO NIZUC" • EXPEDIENTE DE 1996 • ESTUDIOS VENCIDOS • TU PARTICIPACIÓN ES OBLIGATORIA PARA FRENAR IRREGULARIDADES • ¡DEFENDAMOS NUESTRA COSTA! •
+            </div>
+        </div>
+    </div>
+
+    <!-- Masthead: Community Brand -->
+    <header class="bg-white border-b-4 border-slate-800 py-8 px-4 shadow-sm">
+        <div class="container mx-auto flex flex-col items-center">
+            <div class="text-center w-full relative">
+                <!-- Date / Weather (Mock) -->
+                <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 text-xs text-gray-400 font-mono text-left">
+                    <p>BERAZATEGUI</p>
+                    <p>EDICIÓN ESPECIAL</p>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 uppercase mb-2">Monitor Ciudadano</h1>
+                
+                <!-- Tagline -->
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="h-px bg-slate-300 w-12 md:w-32"></div>
+                    <p class="text-sm md:text-base text-slate-600 font-serif italic font-bold">La voz de todos los vecinos de Berazategui</p>
+                    <div class="h-px bg-slate-300 w-12 md:w-32"></div>
+                </div>
+
+                <!-- Callout -->
+                <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 text-right">
+                    <span class="inline-block bg-slate-900 text-white text-xs font-bold px-2 py-1 rounded">INVESTIGACIÓN</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="container mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- Left Column: The Main Story (8 cols) -->
+        <article class="lg:col-span-8 bg-white p-6 md:p-12 rounded-xl shadow-sm border border-slate-200">
+            
+            <div class="flex items-center space-x-2 mb-4">
+                <span class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></span>
+                <span class="text-red-700 font-bold uppercase text-xs tracking-wider">Informe de Urgencia</span>
+            </div>
+
+            <h2 class="serif-font text-4xl md:text-6xl font-black leading-tight mb-6 text-slate-900">
+                ¿Un barrio del futuro con papeles del pasado?
+            </h2>
+            <h3 class="serif-font text-xl md:text-2xl text-slate-500 italic font-light mb-8 border-l-4 border-slate-300 pl-4">
+                La verdad oculta detrás de Puerto Nizuc: Expedientes de 1996, permisos vencidos y un riesgo hídrico que nos afecta a todos.
+            </h3>
+            
+            <div class="flex items-center justify-between text-sm text-slate-400 mb-10 border-b border-slate-100 pb-6">
+                <div class="flex items-center">
+                    <i class="fas fa-users mr-2"></i>
+                    <span class="font-bold text-slate-700">Redacción Vecinal Autoconvocada</span>
+                </div>
+                <span>Lectura: 5 min</span>
+            </div>
+
+            <!-- The Lead -->
+            <p class="text-xl md:text-2xl font-serif leading-relaxed text-slate-800 mb-8">
+                <span class="float-left text-6xl font-black mr-3 mt-[-10px] text-slate-900">M</span>ientras decidimos el futuro de nuestra costa, los documentos oficiales revelan un dato alarmante: el proyecto <strong>"Puerto Nizuc"</strong> (antes Puerto Trinidad) pretende aprobarse utilizando permisos hidráulicos y ambientales iniciados hace <strong>28 años</strong>.
+            </p>
+
+            <p class="text-lg text-slate-700 mb-8 leading-relaxed">
+                La consulta pública ha expuesto una contradicción fundamental: quieren construir una "ciudad" sobre nuestro humedal basándose en estudios que ignoran el cambio climático, la Ley de Bosques y la saturación de nuestras cloacas. <span class="highlight-text font-bold px-1">No es solo burocracia, es nuestra seguridad.</span>
+            </p>
+
+            <!-- Evidence Grid -->
+            <div class="my-12 bg-slate-50 p-8 rounded-2xl border border-slate-200 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5">
+                    <i class="fas fa-file-contract text-9xl"></i>
+                </div>
+                <h3 class="serif-font text-2xl font-bold mb-6 flex items-center relative z-10">
+                    <i class="fas fa-search text-slate-700 mr-3"></i> Radiografía del Expediente
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    <!-- Cards -->
+                    <div class="doc-card bg-white p-6 rounded-lg shadow-md border-t-4 border-yellow-500 cursor-pointer h-48 flex flex-col justify-between group">
+                        <div>
+                            <div class="text-xs font-bold text-yellow-600 uppercase mb-2 tracking-wide">Alcance 6 • Año 2002</div>
+                            <h4 class="font-bold text-xl text-slate-900 group-hover:text-yellow-600 transition">Certificado Hidráulico</h4>
+                            <p class="text-sm text-slate-600 mt-2">Permiso para mover suelo y agua.</p>
+                        </div>
+                        <div class="doc-reveal"><i class="fas fa-exclamation-triangle text-yellow-400 text-4xl mb-3"></i><p class="font-bold text-xl">¡VENCIDO!</p><p class="text-sm">El documento dice: "Validez de UN (1) AÑO". Venció en 2003.</p></div>
+                    </div>
+
+                    <div class="doc-card bg-white p-6 rounded-lg shadow-md border-t-4 border-red-500 cursor-pointer h-48 flex flex-col justify-between group">
+                        <div>
+                            <div class="text-xs font-bold text-red-600 uppercase mb-2 tracking-wide">Alcance 5 • Año 1998</div>
+                            <h4 class="font-bold text-xl text-slate-900 group-hover:text-red-600 transition">Impacto Ambiental</h4>
+                            <p class="text-sm text-slate-600 mt-2">Estudio de flora, fauna y suelo.</p>
+                        </div>
+                        <div class="doc-reveal"><i class="fas fa-biohazard text-red-400 text-4xl mb-3"></i><p class="font-bold text-xl">OBSOLETO</p><p class="text-sm">No contempla la Ley de Bosques Nativos ni el Cambio Climático actual.</p></div>
+                    </div>
+
+                    <div class="doc-card bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500 cursor-pointer h-48 flex flex-col justify-between group">
+                        <div>
+                            <div class="text-xs font-bold text-blue-600 uppercase mb-2 tracking-wide">Alcance 4 • Año 1997</div>
+                            <h4 class="font-bold text-xl text-slate-900 group-hover:text-blue-600 transition">Agua y Cloacas</h4>
+                            <p class="text-sm text-slate-600 mt-2">Solicitud de conexión a la red.</p>
+                        </div>
+                        <div class="doc-reveal"><i class="fas fa-tint-slash text-blue-400 text-4xl mb-3"></i><p class="font-bold text-xl">INVIABLE</p><p class="text-sm">La red de Berazategui ya está colapsada. Usan datos de 1997.</p></div>
+                    </div>
+
+                    <div class="doc-card bg-white p-6 rounded-lg shadow-md border-t-4 border-green-500 cursor-pointer h-48 flex flex-col justify-between group">
+                        <div>
+                            <div class="text-xs font-bold text-green-600 uppercase mb-2 tracking-wide">Ley 6253</div>
+                            <h4 class="font-bold text-xl text-slate-900 group-hover:text-green-600 transition">Franja Pública</h4>
+                            <p class="text-sm text-slate-600 mt-2">Restricción sobre arroyos.</p>
+                        </div>
+                        <div class="doc-reveal"><i class="fas fa-people-arrows text-green-400 text-4xl mb-3"></i><p class="font-bold text-xl">ESPACIO PÚBLICO</p><p class="text-sm">15 metros a cada lado del arroyo deben ser públicos, NO privados.</p></div>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-slate-400 mt-6 italic">Pasa el cursor sobre las tarjetas para ver la realidad.</p>
+            </div>
+
+            <!-- Visual Explainer: Polder -->
+            <h3 class="serif-font text-3xl font-bold mb-6 text-slate-900">¿Vivir en una "Olla"? El Peligro del Polder</h3>
+            <p class="text-lg text-slate-700 mb-8 leading-relaxed">
+                El proyecto propone rodear el barrio con muros de tierra en lugar de rellenar el terreno. Las casas quedarán en un pozo, por debajo del nivel de inundación del río. <strong>Si las bombas de desagote fallan o se corta la luz durante una sudestada, el barrio se convierte en una pileta.</strong>
+            </p>
+            
+            <div class="mb-12 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-inner">
+                <div class="bg-slate-100 p-3 text-xs font-bold text-center uppercase text-slate-500 tracking-wider">Simulación de Corte Transversal</div>
+                <div class="relative h-56 bg-sky-50 w-full flex items-end justify-center overflow-hidden">
+                    <!-- Water Level -->
+                    <div class="absolute bottom-0 w-full h-[75%] bg-blue-500/20 z-10 flex items-center justify-center animate-pulse border-t border-blue-400 border-dashed">
+                        <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full shadow font-bold absolute top-[-15px]">Nivel Río / Inundación (+3.75m)</span>
+                    </div>
+                    
+                    <!-- Wall Left -->
+                    <div class="h-full w-16 bg-amber-800 z-20 mx-1 skew-x-6 border-r-2 border-amber-900 relative group">
+                        <div class="absolute top-4 left-1 text-[10px] text-white font-bold opacity-50 -rotate-90">Terraplén</div>
+                    </div>
+                    
+                    <!-- Houses (Low) -->
+                    <div class="h-[35%] w-1/3 bg-green-100 z-0 flex flex-col justify-end items-center border-t-4 border-green-600 relative">
+                        <div class="absolute -top-8 text-red-600 font-bold text-sm blink animate-bounce"><i class="fas fa-arrow-down"></i> ZONA DE RIESGO</div>
+                        <i class="fas fa-home text-slate-700 text-3xl mb-1"></i>
+                        <span class="text-xs font-bold text-slate-700 mb-2">Casas (+1.70m)</span>
+                    </div>
+                    
+                    <!-- Wall Right -->
+                    <div class="h-full w-16 bg-amber-800 z-20 mx-1 -skew-x-6 border-l-2 border-amber-900"></div> 
+                </div>
+            </div>
+
+            <!-- Call to Action (Primary) -->
+            <div class="bg-slate-900 text-white p-10 rounded-2xl text-center shadow-2xl relative overflow-hidden group">
+                <div class="absolute inset-0 bg-slate-800 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></div>
+                <div class="relative z-10">
+                    <h3 class="serif-font text-3xl font-bold mb-3 text-white">No te quedes con la duda</h3>
+                    <p class="text-slate-300 mb-8 text-lg">Hemos procesado cientos de fojas para que tengas los datos duros. Accedé al informe técnico completo.</p>
+                    <button onclick="openModal()" class="bg-white text-slate-900 hover:bg-red-600 hover:text-white text-lg font-bold py-4 px-10 rounded-full shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center mx-auto border-2 border-transparent">
+                        <i class="fas fa-file-contract mr-3"></i> LEER INFORME COMPLETO
+                    </button>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 space-y-8">
+            
+            <!-- Participation Widget -->
+            <div class="bg-slate-800 text-white rounded-xl shadow-xl p-8 sticky top-6 z-0 border-t-8 border-red-600">
+                <h3 class="serif-font text-2xl font-bold mb-4">¿Qué podemos hacer?</h3>
+                <p class="text-slate-300 text-sm mb-6">La consulta es obligatoria. Si no participamos, asumen que estamos de acuerdo.</p>
+                
+                <div class="space-y-4">
+                    <div class="bg-slate-700/50 p-4 rounded-lg flex items-start border border-slate-600">
+                        <div class="bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0 mr-3 mt-0.5">1</div>
+                        <p class="text-sm leading-snug">Exigí la <strong>nulidad</strong> de los estudios por tener más de 20 años.</p>
+                    </div>
+                    <div class="bg-slate-700/50 p-4 rounded-lg flex items-start border border-slate-600">
+                        <div class="bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0 mr-3 mt-0.5">2</div>
+                        <p class="text-sm leading-snug">Preguntá por el <strong>Certificado Hidráulico</strong>: ¿Está renovado o vencido desde 2003?</p>
+                    </div>
+                    <div class="bg-slate-700/50 p-4 rounded-lg flex items-start border border-slate-600">
+                        <div class="bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0 mr-3 mt-0.5">3</div>
+                        <p class="text-sm leading-snug">Defendé el agua: No queremos más barrios desconectados de la red.</p>
+                    </div>
+                </div>
+
+                <button class="w-full mt-8 bg-red-600 text-white font-bold py-4 rounded-lg shadow hover:bg-red-700 transition uppercase tracking-widest text-sm">
+                    Cómo Participar <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Full Report Sidebar Link -->
+            <div class="bg-white border border-slate-200 p-8 rounded-xl shadow-sm cursor-pointer hover:border-slate-400 transition group" onclick="openModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-slate-100 p-4 rounded-full text-slate-600 group-hover:bg-slate-900 group-hover:text-white transition"><i class="fas fa-book-open text-2xl"></i></div>
+                    <span class="text-xs font-bold text-slate-400 uppercase">Lectura Recomendada</span>
+                </div>
+                <h4 class="font-bold text-xl text-slate-900 mb-2 group-hover:text-red-700 transition">Investigación Técnica Completa</h4>
+                <p class="text-sm text-slate-500 mb-4">Análisis detallado punto por punto de los Alcances 4, 5 y 6.</p>
+                <div class="text-red-600 font-bold text-sm flex items-center">
+                    Leer Documento <i class="fas fa-long-arrow-alt-right ml-2 group-hover:translate-x-2 transition"></i>
+                </div>
+            </div>
+
+            <!-- Share -->
+            <div class="text-center pt-4">
+                <p class="text-xs text-slate-400 font-bold uppercase mb-4 tracking-widest">Difundir es defender</p>
+                <div class="flex justify-center space-x-4">
+                    <button class="bg-[#25D366] text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg"><i class="fab fa-whatsapp text-xl"></i></button>
+                    <button class="bg-[#1877F2] text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg"><i class="fab fa-facebook-f text-xl"></i></button>
+                    <button class="bg-[#1DA1F2] text-white w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg"><i class="fab fa-twitter text-xl"></i></button>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-16 mt-12 border-t border-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="serif-font text-3xl text-white mb-6">Monitor Ciudadano</h2>
+            <div class="w-16 h-1 bg-red-600 mx-auto mb-6"></div>
+            <p class="mb-8 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                Esta página es una herramienta de defensa civil. La información ha sido extraída directamente de los expedientes públicos Nº 4011-10723/96, disponibles para cualquier vecino en la Municipalidad de Berazategui.
+            </p>
+            <p class="text-sm">&copy; 2024 Vecinos Autoconvocados. <span class="mx-2">|</span> Hecho por y para la comunidad.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!--          MODAL: INFORME COMPLETO           -->
+    <!-- ========================================== -->
+    
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/90 z-40 hidden transition-opacity opacity-0 backdrop-blur-sm" onclick="closeModal()"></div>
+
+    <!-- Modal Container -->
+    <div id="reportModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen px-4 py-6">
+            
+            <!-- Modal Content -->
+            <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl relative flex flex-col max-h-[90vh] transform transition-all scale-100">
+                
+                <!-- Header -->
+                <div class="flex justify-between items-center p-6 md:p-8 border-b border-slate-100 bg-white rounded-t-2xl sticky top-0 z-10 shadow-sm">
+                    <div>
+                        <div class="text-xs text-red-600 font-black uppercase tracking-widest mb-1">DOCUMENTO TÉCNICO</div>
+                        <h3 class="text-2xl md:text-3xl font-serif font-black text-slate-900">Investigación Puerto Nizuc</h3>
+                    </div>
+                    <button onclick="closeModal()" class="group bg-slate-100 hover:bg-red-50 p-2 rounded-full transition focus:outline-none">
+                        <i class="fas fa-times text-slate-400 group-hover:text-red-600 text-xl w-8 h-8 flex items-center justify-center"></i>
+                    </button>
+                </div>
+
+                <!-- Scrollable Body -->
+                <div class="p-8 md:p-12 overflow-y-auto text-slate-700 leading-relaxed font-serif text-lg space-y-12">
+                    
+                    <!-- Executive Summary -->
+                    <div class="bg-red-50 border-l-8 border-red-600 p-8 rounded-r-xl">
+                        <h4 class="font-sans font-black text-red-900 text-xl mb-4 uppercase">Resumen Ejecutivo</h4>
+                        <p class="font-sans text-base leading-relaxed">La presente investigación analiza los cuerpos documentales (Alcances) del Expediente Municipal. La conclusión es categórica: el proyecto intenta validar legalmente una urbanización moderna utilizando permisos caducos y estudios ambientales que no reflejan la realidad jurídica ni ecológica actual de Berazategui.</p>
+                    </div>
+
+                    <!-- Point 1: Hydraulic -->
+                    <section>
+                        <div class="flex items-center mb-6">
+                            <span class="bg-blue-900 text-white font-sans font-bold w-8 h-8 rounded flex items-center justify-center mr-4">1</span>
+                            <h4 class="text-2xl font-bold text-slate-900">La Situación Hidráulica (Alcance 6)</h4>
+                        </div>
+                        <p class="mb-6">El documento más crítico es el <strong>Certificado de Factibilidad Hidráulica</strong> emitido el 20 de septiembre de 2002. Su validez es el eje de la controversia.</p>
+                        
+                        <div class="pl-6 border-l-2 border-blue-200 space-y-6">
+                            <div>
+                                <h5 class="font-bold text-blue-900 mb-2">A. Vencimiento Explícito</h5>
+                                <p>El certificado establece textualmente: <em class="bg-yellow-100 px-1">"El presente certificado de factibilidad tiene una validez de UN (1) AÑO"</em>. Al no haber renovaciones sustanciales documentadas, el permiso carece de vigencia legal hoy.</p>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-blue-900 mb-2">B. Restricciones de 15 Metros</h5>
+                                <p>Se ordena dejar libres 15 metros a cada lado del Arroyo Grande y Las Horquetas. Estos terrenos deben cederse al dominio público. Cualquier intento de privatizar o lotear estas franjas viola la Ley 6253.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Point 2 (Expanded): Environmental -->
+                    <section>
+                        <div class="flex items-center mb-6">
+                            <span class="bg-green-700 text-white font-sans font-bold w-8 h-8 rounded flex items-center justify-center mr-4">2</span>
+                            <h4 class="text-2xl font-bold text-slate-900">Evaluación de Impacto Ambiental</h4>
+                        </div>
+                        <p class="mb-6">El Estudio de Impacto Ambiental (EIA) data de <strong>Enero de 1998</strong> (Alcance 5). Este documento es una "fotografía vieja" que no sirve para evaluar el riesgo actual.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-green-50 p-6 rounded-xl">
+                                <h5 class="font-bold text-green-800 mb-3 border-b border-green-200 pb-2"><i class="fas fa-tree mr-2"></i>Destrucción de la Biota</h5>
+                                <p class="text-base text-slate-700">El estudio de 1998 minimiza el valor del bosque ribereño. Hoy, con la vigencia de la <strong>Ley de Bosques Nativos</strong> (sancionada en 2007), esa vegetación tiene estatus de protección. El proyecto implica la tala y remoción de suelo que funciona como "esponja" natural, eliminando el hábitat de especies que han repoblado la zona en los últimos 25 años.</p>
+                            </div>
+                            <div class="bg-green-50 p-6 rounded-xl">
+                                <h5 class="font-bold text-green-800 mb-3 border-b border-green-200 pb-2"><i class="fas fa-mountain mr-2"></i>Alteración Geomorfológica</h5>
+                                <p class="text-base text-slate-700">El movimiento de suelos propuesto altera la topografía natural del valle de inundación. Al crear polders, se modifica el escurrimiento natural hacia el Río. El EIA viejo no modeló el impacto acumulativo de los barrios vecinos que ya existen hoy. El resultado es un "efecto tapón" para Hudson.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Point 3 (Expanded): Infrastructure -->
+                    <section>
+                        <div class="flex items-center mb-6">
+                            <span class="bg-slate-800 text-white font-sans font-bold w-8 h-8 rounded flex items-center justify-center mr-4">3</span>
+                            <h4 class="text-2xl font-bold text-slate-900">Infraestructura y Crisis de Servicios</h4>
+                        </div>
+                        <div class="bg-slate-100 p-8 rounded-xl border border-slate-200">
+                            <p class="mb-6 font-bold text-slate-800">Las factibilidades para agua y cloacas fueron solicitadas en 1997 (Alcance 4).</p>
+                            
+                            <h5 class="font-bold text-red-700 mb-2 uppercase text-sm tracking-wide">El Colapso Inminente</h5>
+                            <p class="mb-4">Berazategui enfrenta hoy una crisis hídrica estructural. La planta depuradora y los pozos de extracción no tienen la capacidad ociosa que tenían en los años 90.</p>
+                            <p>Conectar un emprendimiento de esta magnitud (miles de usuarios nuevos y piletas) a la red existente, sin obras de infraestructura troncal masivas, garantiza el <strong>colapso del servicio</strong> para los vecinos de Hudson y zonas aledañas. La factibilidad de 1997 es papel mojado frente a la demanda de 2024.</p>
+                        </div>
+                    </section>
+
+                    <!-- Conclusion -->
+                    <section class="mt-8 pt-10 border-t border-slate-200 text-center">
+                        <p class="italic text-slate-500 font-serif text-xl">
+                            "Participar en la consulta pública no es oponerse al progreso, es exigir que el progreso cumpla con las leyes del presente, no con los vacíos legales del pasado."
+                        </p>
+                    </section>
+
+                </div>
+
+                <!-- Footer / Close -->
+                <div class="bg-white px-8 py-6 rounded-b-2xl border-t border-slate-100 flex justify-between items-center sticky bottom-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                    <span class="text-xs font-bold text-slate-400 uppercase hidden md:inline-block">Documento de uso libre para la ciudadanía</span>
+                    <div class="flex space-x-4">
+                        <button onclick="window.print()" class="text-slate-500 hover:text-slate-900 font-bold text-sm uppercase tracking-wide px-4 py-2">
+                            <i class="fas fa-print mr-2"></i> Imprimir
+                        </button>
+                        <button onclick="closeModal()" class="bg-slate-900 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-colors">
+                            Cerrar Informe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        function openModal() {
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('reportModal');
+            const body = document.body;
+
+            backdrop.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            
+            // Timeout to allow browser to render hidden removal before opacity change
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+            }, 20);
+
+            body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modalBackdrop');
+            const modal = document.getElementById('reportModal');
+            const body = document.body;
+
+            backdrop.classList.add('opacity-0');
+
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                modal.classList.add('hidden');
+                body.classList.remove('modal-open');
+            }, 300);
+        }
+
+        // Close on Esc
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") closeModal();
+        });
+    </script>
+</body>
+</html>
